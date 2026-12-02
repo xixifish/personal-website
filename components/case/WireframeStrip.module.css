@@ -1,0 +1,48 @@
+/* Values below are read from a 2x screenshot of the design (halved).
+   Check them against Figma. */
+
+.card {
+  background-color: #cfe9c2; /* same green as the screen images */
+  border-radius: 4px;
+}
+
+/* The row that scrolls sideways. Padding on all sides, so the first
+   item lines up with the card's padding and the last one can scroll
+   fully into view. */
+.strip {
+  display: flex;
+  gap: 30px;
+  padding: 30px 30px 40px;
+  overflow-x: auto;
+  align-items: start; /* notes keep their own height */
+}
+
+.strip:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.item {
+  flex: 0 0 203px; /* fixed width, never shrinks */
+}
+
+.title {
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+
+/* .strip in front beats the page's ".body figure img" (4px corners) */
+.strip .screen {
+  border-radius: 20px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1); /* Figma: drop shadow 0 2 4 0, black 10% */
+}
+
+.note {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background-color: #fff3d2;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}

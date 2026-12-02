@@ -12,6 +12,7 @@ import awaySite from "@/public/design/bp-car-wash/bp-07-away-site.png";
 import atSite from "@/public/design/bp-car-wash/bp-08-at-site.png";
 
 import { PhotoRow } from "@/components/case/PhotoRow";
+import { WireframeStrip } from "@/components/case/WireframeStrip";
 import Image from "next/image";
 
 Drivers can now buy a bp car wash in the BPMe app and use it without getting out of the car. I designed it from a visit to the station to the final screens and illustrations.
@@ -63,46 +64,30 @@ BPMe already let people pay for fuel from their car and order coffee ahead. bp w
 - **Ideas, ranked.** I listed nine ideas and ranked them by priority, then went through them with the team and client. The first version took the top ones: paying from the car, clear graphics for the menu and instructions, safety warnings, and a car wash loyalty card in BPMe Rewards.
 - **Sketches and flow.** I sketched the screens, tried three layouts for the wash menu, and mapped the whole journey: learn how it works, choose a wash, pay, get a code, then get ready before driving in.
 
-{/* Later (step 5): sideways scroll strip on the green card */}
-
 <figure>
-  <div>
-    <p>
-      <strong>Menu 1</strong>
-    </p>
-    <Image
-      src={menu1}
-      alt="Wireframe, Menu 1: a list of large cards, each with a wash graphic on top, then the wash name, a short description and the price."
-      sizes="203px"
-    />
-    Could use clear graphics to show the different services in the wash. A small
-    description helps people learn the wash quickly.
-  </div>
-  <div>
-    <p>
-      <strong>Menu 2</strong>
-    </p>
-    <Image
-      src={menu2}
-      alt="Wireframe, Menu 2: a compact list. Each row has a small graphic, the wash name, a short description, the price and an arrow."
-      sizes="203px"
-    />
-    Menu 1 and 2 need another page or unfold space to show the content of one
-    wash. Words are needed to understand it.
-  </div>
-  <div>
-    <p>
-      <strong>Menu 3</strong>
-    </p>
-    <Image
-      src={menu3}
-      alt="Wireframe, Menu 3: one large card per wash, with a car graphic, the name, price and every step of the wash. The next card peeks in from the side."
-      sizes="203px"
-    />
-    Swipe between washes, with the next card peeking in. Each car graphic can
-    move in its own way. The menu opens on the last choice, since most people
-    have a favourite.
-  </div>
+  <WireframeStrip
+    label="Menu wireframes"
+    items={[
+      {
+        title: "Menu 1",
+        image: menu1,
+        alt: "Wireframe, Menu 1: a list of large cards, each with a wash graphic on top, then the wash name, a short description and the price.",
+        note: "Could use clear graphics to show the different services in the wash. A small description helps people learn the wash quickly.",
+      },
+      {
+        title: "Menu 2",
+        image: menu2,
+        alt: "Wireframe, Menu 2: a compact list. Each row has a small graphic, the wash name, a short description, the price and an arrow.",
+        note: "Menu 1 and 2 need another page or unfold space to show the content of one wash. Words are needed to understand it.",
+      },
+      {
+        title: "Menu 3",
+        image: menu3,
+        alt: "Wireframe, Menu 3: one large card per wash, with a car graphic, the name, price and every step of the wash. The next card peeks in from the side.",
+        note: "Swipe between washes, with the next card peeking in. Each car graphic can move in its own way. The menu opens on the wash from last time, since most people have a favourite.",
+      },
+    ]}
+  />
   <figcaption>
     Three menu layouts. The third, swipeable cards, became the final design.
   </figcaption>

@@ -12,7 +12,7 @@ export type DesignCase = {
 // Cases that have an article in content/design/<slug>.mdx.
 // Add a slug here when its MDX file is written: its page is built
 // and its title on the home page becomes a link.
-export const WRITTEN_CASES = ["chunbo-checkout"];
+export const WRITTEN_CASES = ["chunbo-checkout", "bp-car-wash"];
 
 export const DESIGNCASES: DesignCase[] = [
   {
@@ -28,13 +28,14 @@ export const DESIGNCASES: DesignCase[] = [
   },
   {
     title: "BPMe App",
-    client: "bp",
+    client: "bp New Zealand",
     result: "Shipped car-wash feature based on site research",
     slug: "bp-car-wash",
-    sector: "",
-    role: "",
-    year: "",
-    summary: "",
+    sector: "via PaperKite",
+    role: "Product Designer",
+    year: "2019 - 2020",
+    summary:
+      "Added car wash to the BPMe app, so drivers can choose, pay and get a wash code without leaving the car.",
   },
   {
     title: "Golf Companion App",

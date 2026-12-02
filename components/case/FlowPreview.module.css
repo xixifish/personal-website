@@ -19,20 +19,31 @@
   background-color: white;
   border-radius: 4px;
   box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+  /* 100cqw = the sheet's width (590px on desktop), so the button can shrink with it */
+  container-type: inline-size;
 }
 
-/* Grey rounded square in the top-right corner */
+/* Grey rounded square in the top-right corner.
+   Desktop sizes / 590, so it shrinks with the sheet on phones.
+   Never under 32px, so it's still easy to tap. */
 .expand {
+  --size: max(32px, calc(50 / 590 * 100cqw)); /* 50px on desktop */
   position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
+  top: calc(12 / 590 * 100cqw);
+  right: calc(12 / 590 * 100cqw);
   display: grid;
   place-items: center;
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) * 12 / 50); /* 12px on desktop */
   background-color: rgb(0 0 0 / 0.58); /* check against Figma */
   color: white;
+}
+
+/* Icon stays 30/50 of the button */
+.expand svg {
+  width: 60%;
+  height: 60%;
 }
 
 .expand:hover {

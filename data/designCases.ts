@@ -29,7 +29,7 @@ export const DESIGNCASES: DesignCase[] = [
   {
     title: "BPMe Car Wash",
     client: "bp New Zealand",
-    result: "Shipped car-wash feature based on site research",
+    result: "Shipped from a station field study",
     slug: "bp-car-wash",
     sector: "via PaperKite",
     role: "Product Designer",

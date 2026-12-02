@@ -4,23 +4,24 @@
   border-radius: 4px;
 }
 
+.coverLink:hover,
+.coverLink:focus-visible {
+  background-color: var(--color-bg-darker);
+}
+
 .cover {
   display: block;
   width: 100%;
   height: auto;
   filter: grayscale(1);
-  border-radius: 1px;
+  border-radius: 4px;
   margin-block: var(--space-4);
-  transition:
-    filter 0.3s,
-    background-color 0.3s;
+  transition: filter 0.3s;
 }
 
 .coverLink:hover .cover,
 .coverLink:focus-visible .cover {
-  filter: none;
-  background-color: var(--color-bg-darker);
-  border-radius: inherit;
+  filter: grayscale(0);
 }
 
 .name {

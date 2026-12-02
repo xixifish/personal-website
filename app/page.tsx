@@ -27,12 +27,12 @@ export default function Home() {
             />
           </div>
           <p className={styles.intro}>
-            Welcome, I’m Jing, living in Sydney and finishing my Master of IT at
-            UNSW soon. I used to work as a product designer for five years. I
-            care about <mark>how a product works</mark> and{" "}
-            <mark>how it looks</mark>, and have designed products for many
-            businesses in New Zealand and China. Now, I’m looking for a software
-            engineering role, in design engineering, frontend or full-stack.
+            Welcome, I’m Jing, finishing my Master of IT at UNSW soon. I worked
+            as a product designer for five years. I care about{" "}
+            <mark>how a product works</mark> and <mark>how it looks</mark>, and
+            have designed products for many businesses in New Zealand and China.
+            Now, I’m looking for a role where I can design and build products,
+            as a software engineer or a product designer.
           </p>
           <address className={styles.contact}>
             <div className={styles.emailButtons}>

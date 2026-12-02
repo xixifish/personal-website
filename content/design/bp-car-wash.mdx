@@ -13,6 +13,7 @@ import atSite from "@/public/design/bp-car-wash/bp-08-at-site.png";
 
 import { PhotoRow } from "@/components/case/PhotoRow";
 import { WireframeStrip } from "@/components/case/WireframeStrip";
+import { FlowPreview } from "@/components/case/FlowPreview";
 import Image from "next/image";
 
 Drivers can now buy a bp car wash in the BPMe app and use it without getting out of the car. I designed it from a visit to the station to the final screens and illustrations.
@@ -93,19 +94,16 @@ BPMe already let people pay for fuel from their car and order coffee ahead. bp w
   </figcaption>
 </figure>
 
-{/* Later (step 6): cropped preview with an expand button */}
-
 <figure>
-  <Image
-    src={userFlow}
+  <FlowPreview
+    image={userFlow}
+    href="/design/bp-car-wash/bp-04-user-flow.png"
     alt="Car wash user flow in three parts. Before purchase: drivers away from a station learn about car wash and find one; at a station they buy a wash, see a washing caution on their first wash, then choose and confirm. Purchase: add a payment card if needed, then set or enter a passcode. After purchase: the car wash code, optional how-to-use steps, then use the code at the bay. Receipts and rewards lead back to the code, and 5 stamps give a free wash."
-    sizes="(max-width: 700px) 100vw, 650px"
   />
   <figcaption>
     Before purchase: drivers away from a station learn how it works. Purchase:
     no card or passcode, set one up in place. After purchase: rewards and
-    receipts lead back to the same code.{" "}
-    <a href="/design/bp-car-wash/bp-04-user-flow.png">View full size ↗</a>
+    receipts lead back to the same code.
   </figcaption>
 </figure>
 

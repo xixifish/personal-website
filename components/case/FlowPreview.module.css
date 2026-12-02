@@ -1,0 +1,45 @@
+/* Values read from a 2x screenshot of the design (halved). */
+
+/* Green card, same as the wireframe strip */
+.card {
+  /* 30px at the 650px desktop width, and shrinks with the card on phones,
+     like the green frames baked into the exported images.
+     % padding is measured from the width, even on top and bottom. */
+  padding: calc(30 / 650 * 100%);
+  background-color: #cfe9c2;
+  border-radius: 4px;
+}
+
+/* White sheet: shows the top of the flow, cuts off the rest.
+   aspect-ratio (590 x 600 in the design) keeps the same crop on phones. */
+.sheet {
+  position: relative;
+  aspect-ratio: 590 / 600;
+  overflow: hidden;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+}
+
+/* Grey rounded square in the top-right corner */
+.expand {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background-color: rgb(0 0 0 / 0.58); /* check against Figma */
+  color: white;
+}
+
+.expand:hover {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.expand:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}

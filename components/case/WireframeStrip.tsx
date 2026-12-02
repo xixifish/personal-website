@@ -116,7 +116,7 @@ export function WireframeStrip({ items, label }: WireframeStripProps) {
               src={item.image}
               alt={item.alt}
               className={styles.screen}
-              sizes="203px"
+              sizes="(max-width: 700px) 160px, 203px"
             />
             <p className={styles.note}>{item.note}</p>
           </div>

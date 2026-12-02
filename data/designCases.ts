@@ -27,7 +27,7 @@ export const DESIGNCASES: DesignCase[] = [
       "Redesigned checkout so customers knew their order would arrive in several packages. Completion rose about 10%.",
   },
   {
-    title: "BPMe App",
+    title: "BPMe Car Wash",
     client: "bp New Zealand",
     result: "Shipped car-wash feature based on site research",
     slug: "bp-car-wash",

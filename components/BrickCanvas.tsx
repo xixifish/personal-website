@@ -54,6 +54,10 @@ const FIREWORKS_STEPS = 75; // about 12 seconds
 const LAUNCH_EVERY = 5; // steps between rockets
 const QUIET_END = 16; // no launches in the last 16 steps, so 12 rockets in all
 
+// How often a pair of bricks starts falling (was 160 ms).
+// 127 bricks, so the last one lands and the fireworks start after about 6.8 s.
+const BRICK_EVERY = 100; // ms
+
 // How long one brick takes to fall: base + per row, about 0.45 s
 // (the spec's first version was 380 + 12, about 0.7 s)
 const FALL_BASE = 250; // ms
@@ -100,11 +104,11 @@ export function BrickCanvas() {
     let next = 0; // the next brick to start
     let timer = 0; // the interval's id, so it can be stopped
 
-    // Every 160 ms, start 2 bricks: one now, one 80 ms later
+    // Every BRICK_EVERY ms, start 2 bricks: one now, one half a step later
     const step = () => {
       const now = performance.now();
       if (next < order.length) starts[next++] = now;
-      if (next < order.length) starts[next++] = now + 80;
+      if (next < order.length) starts[next++] = now + BRICK_EVERY / 2;
       if (next >= order.length) clearInterval(timer);
     };
 
@@ -365,7 +369,7 @@ export function BrickCanvas() {
     let started = false;
     const startBuild = () => {
       started = true;
-      timer = window.setInterval(step, 160);
+      timer = window.setInterval(step, BRICK_EVERY);
       rafId = requestAnimationFrame(frame);
     };
 

@@ -1,6 +1,7 @@
 .card {
   background-color: #cfe9c2; /* same green as the screen images */
   border-radius: 4px;
+  padding-bottom: 40px;
 }
 
 /* The row that scrolls sideways. Padding on all sides, so the first
@@ -48,21 +49,39 @@
 /* The scroll bar under the strip. JS sets --thumb-width (how much of the
    strip is visible) and --progress (0 at the start, 1 at the end). */
 .track {
+  position: relative;
   height: 8px;
-  margin: 0 30px 40px;
+  margin: 0 30px;
   border-radius: 999px;
   background-color: color-mix(
     in srgb,
     var(--color-text) 15%,
     #cfe9c2
   ); /* check against Figma */
+  user-select: none; /* no text selection while dragging */
 }
 
 .thumb {
+  position: relative;
   height: 100%;
   border-radius: inherit;
   background-color: white;
   width: var(--thumb-width, 66%);
   /* 100% here is the track's width, so the thumb stops flush at the right end */
   margin-left: calc(var(--progress, 0) * (100% - var(--thumb-width, 66%)));
+  cursor: grab;
+  touch-action: none; /* dragging on a phone doesn't scroll the page */
+}
+
+.thumb:active {
+  cursor: grabbing;
+}
+
+/* Invisible 24px tall hit area, so the 8px bar is easy to grab.
+   The thumb's sits on top of the track's, so near the thumb counts as the thumb. */
+.track::before,
+.thumb::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
 }

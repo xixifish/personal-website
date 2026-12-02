@@ -137,7 +137,7 @@
 /* Phones: one column, menu as a row above the title */
 @media (max-width: 700px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: var(--space-6);
     margin-top: var(--space-5);
   }

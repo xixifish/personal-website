@@ -16,17 +16,6 @@ export const WRITTEN_CASES = ["chunbo-checkout", "bp-car-wash"];
 
 export const DESIGNCASES: DesignCase[] = [
   {
-    title: "Grocery Checkout",
-    client: "Chunbo",
-    result: "Completion rate up 10%",
-    slug: "chunbo-checkout",
-    sector: "Online grocery, China",
-    role: "Sole designer",
-    year: "2018",
-    summary:
-      "Redesigned checkout so customers knew their order would arrive in several packages. Completion rose about 10%.",
-  },
-  {
     title: "BPMe Car Wash",
     client: "bp New Zealand",
     result: "Shipped from a station field study",
@@ -36,6 +25,17 @@ export const DESIGNCASES: DesignCase[] = [
     year: "2019",
     summary:
       "Added car wash to the BPMe app, so drivers can choose, pay and get a wash code without leaving the car.",
+  },
+  {
+    title: "Grocery Checkout",
+    client: "Chunbo",
+    result: "Completion rate up 10%",
+    slug: "chunbo-checkout",
+    sector: "Online grocery, China",
+    role: "Sole designer",
+    year: "2018",
+    summary:
+      "Redesigned checkout so customers knew their order would arrive in several packages. Completion rose about 10%.",
   },
   {
     title: "Golf Companion App",

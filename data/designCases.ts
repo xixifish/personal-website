@@ -33,7 +33,7 @@ export const DESIGNCASES: DesignCase[] = [
     slug: "bp-car-wash",
     sector: "via PaperKite",
     role: "Product Designer",
-    year: "2019 - 2020",
+    year: "2019",
     summary:
       "Added car wash to the BPMe app, so drivers can choose, pay and get a wash code without leaving the car.",
   },

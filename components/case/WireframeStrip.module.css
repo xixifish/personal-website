@@ -1,6 +1,3 @@
-/* Values below are read from a 2x screenshot of the design (halved).
-   Check them against Figma. */
-
 .card {
   background-color: #cfe9c2; /* same green as the screen images */
   border-radius: 4px;
@@ -12,9 +9,10 @@
 .strip {
   display: flex;
   gap: 30px;
-  padding: 30px 30px 40px;
+  padding: 30px 30px 30px;
   overflow-x: auto;
   align-items: start; /* notes keep their own height */
+  scrollbar-width: none;
 }
 
 .strip:focus-visible {
@@ -45,4 +43,26 @@
   color: var(--color-text);
   font-size: var(--text-small);
   line-height: 1.5;
+}
+
+/* The scroll bar under the strip. JS sets --thumb-width (how much of the
+   strip is visible) and --progress (0 at the start, 1 at the end). */
+.track {
+  height: 8px;
+  margin: 0 30px 40px;
+  border-radius: 999px;
+  background-color: color-mix(
+    in srgb,
+    var(--color-text) 15%,
+    #cfe9c2
+  ); /* check against Figma */
+}
+
+.thumb {
+  height: 100%;
+  border-radius: inherit;
+  background-color: white;
+  width: var(--thumb-width, 66%);
+  /* 100% here is the track's width, so the thumb stops flush at the right end */
+  margin-left: calc(var(--progress, 0) * (100% - var(--thumb-width, 66%)));
 }

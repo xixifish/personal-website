@@ -1,0 +1,90 @@
+.card {
+  background-color: #cfe9c2; /* same green as the screen images */
+  border-radius: 4px;
+  padding-bottom: calc(40 / 650 * 100%); /* 40px on desktop, shrinks on phones */
+  /* Lets the parts inside size themselves from the card's width with cqw:
+     100cqw = the card's width. Sizes below are written as desktop px / 650. */
+  container-type: inline-size;
+}
+
+/* The row that scrolls sideways. Padding on all sides, so the first
+   item lines up with the card's padding and the last one can scroll
+   fully into view. */
+.strip {
+  display: flex;
+  gap: calc(30 / 650 * 100cqw); /* 30px on desktop, always equal to the padding */
+  padding: calc(30 / 650 * 100cqw); /* 30px on desktop */
+  overflow-x: auto;
+  align-items: start; /* notes keep their own height */
+  scrollbar-width: none;
+}
+
+.strip:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.item {
+  flex: 0 0 max(160px, calc(203 / 650 * 100cqw)); /* 203px on desktop, never under 160px */
+}
+
+.title {
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: var(--space-6);
+}
+
+/* .strip in front beats the page's ".body figure img" (4px corners) */
+.strip .screen {
+  border-radius: max(16px, calc(20 / 650 * 100cqw)); /* 20px on desktop, 16px at 160px wide */
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1); /* Figma: drop shadow 0 2 4 0, black 10% */
+}
+
+.note {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background-color: #fff3d2;
+  color: var(--color-text);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+/* The scroll bar under the strip. JS sets --thumb-width (how much of the
+   strip is visible) and --progress (0 at the start, 1 at the end). */
+.track {
+  position: relative;
+  height: 8px;
+  margin: 0 calc(30 / 650 * 100cqw); /* lines up with the strip's padding */
+  border-radius: 999px;
+  background-color: color-mix(
+    in srgb,
+    var(--color-text) 15%,
+    #cfe9c2
+  ); /* check against Figma */
+  user-select: none; /* no text selection while dragging */
+}
+
+.thumb {
+  position: relative;
+  height: 100%;
+  border-radius: inherit;
+  background-color: white;
+  width: var(--thumb-width, 66%);
+  /* 100% here is the track's width, so the thumb stops flush at the right end */
+  margin-left: calc(var(--progress, 0) * (100% - var(--thumb-width, 66%)));
+  cursor: grab;
+  touch-action: none; /* dragging on a phone doesn't scroll the page */
+}
+
+.thumb:active {
+  cursor: grabbing;
+}
+
+/* Invisible 24px tall hit area, so the 8px bar is easy to grab.
+   The thumb's sits on top of the track's, so near the thumb counts as the thumb. */
+.track::before,
+.thumb::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0;
+}

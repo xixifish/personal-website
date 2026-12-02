@@ -1,0 +1,167 @@
+import hero from "@/public/design/bp-car-wash/bp-01-hero.png";
+import stationSign from "@/public/design/bp-car-wash/bp-02-safety.jpg";
+import stationMenu from "@/public/design/bp-car-wash/bp-02-menu.jpg";
+import stationKeypad from "@/public/design/bp-car-wash/bp-02-keypad.jpg";
+import menu1 from "@/public/design/bp-car-wash/bp-03-menu-1.jpg";
+import menu2 from "@/public/design/bp-car-wash/bp-03-menu-2.jpg";
+import menu3 from "@/public/design/bp-car-wash/bp-03-menu-3.jpg";
+import userFlow from "@/public/design/bp-car-wash/bp-04-user-flow.png";
+import illustrations from "@/public/design/bp-car-wash/bp-05-illustrations.png";
+import codeTips from "@/public/design/bp-car-wash/bp-06-code-tips.png";
+import awaySite from "@/public/design/bp-car-wash/bp-07-away-site.png";
+import atSite from "@/public/design/bp-car-wash/bp-08-at-site.png";
+
+import { PhotoRow } from "@/components/case/PhotoRow";
+import { WireframeStrip } from "@/components/case/WireframeStrip";
+import { FlowPreview } from "@/components/case/FlowPreview";
+import Image from "next/image";
+
+Drivers can now buy a bp car wash in the BPMe app and use it without getting out of the car. I designed it from a visit to the station to the final screens and illustrations.
+
+<Image
+  src={hero}
+  alt="Select a car wash screen at BP Connect Russley Road. A card shows The Works, the ultimate 10 step wash, $25.00, with a car illustration and its ten steps. The next card peeks in from the right."
+  sizes="(max-width: 700px) 100vw, 650px"
+  priority
+/>
+
+## Problem
+
+BPMe already let people pay for fuel from their car and order coffee ahead. bp wanted car wash in the app too. I had rarely used a petrol station car wash, so I started by going to a bp station to watch people use one.
+
+### What I saw at the station
+
+- **The instructions were a wall of text.** Six steps, then a long list of cars that shouldn’t use the wash, in small print. Hard to read from the driver’s seat.
+- **The wash menu was hard to compare.** Each price level had up to eight small icons and labels, so it was hard to see what more money got you.
+- **The keypad couldn’t change.** Drivers type a code into an old keypad by the wash. The app had to give them a code that’s easy to read and type.
+
+<figure>
+  <PhotoRow>
+    <Image
+      src={stationSign}
+      alt="The how-to sign: six steps in green and white (read, prepare, key, drive, stop, go), next to a list of cars that shouldn’t use the wash, in small print."
+      sizes="(max-width: 700px) 40vw, 200px"
+    />
+    <Image
+      src={stationMenu}
+      alt="The wash menu in the shop: each price level, from $12 Miniwash to $18 Megawash ULTRA, shows a row of small car icons with tiny labels."
+      sizes="(max-width: 700px) 40vw, 200px"
+    />
+    <Image
+      src={stationKeypad}
+      alt="The code terminal: an old keypad with a small screen that says Enter your code, keys 0 to 9, E and star."
+      sizes="(max-width: 700px) 40vw, 200px"
+    />
+  </PhotoRow>
+  <figcaption>
+    At the station: the how-to sign, the wash menu in the shop, and the code
+    keypad.
+  </figcaption>
+</figure>
+
+## What I did
+
+- **Field study.** At the station, I watched customers buy and use the car wash, and talked to them. I also read Google Maps reviews of local stations to find possible problems.
+- **Ideas, ranked.** I listed nine ideas and ranked them by priority, then went through them with the team and client. The first version took the top ones: paying from the car, clear graphics for the menu and instructions, safety warnings, and a car wash loyalty card in BPMe Rewards.
+- **Sketches and flow.** I sketched the screens, tried three layouts for the wash menu, and mapped the whole journey: learn how it works, choose a wash, pay, get a code, then get ready before driving in.
+
+<figure>
+  <WireframeStrip
+    label="Menu wireframes"
+    items={[
+      {
+        title: "Menu 1",
+        image: menu1,
+        alt: "Wireframe, Menu 1: a list of large cards, each with a wash graphic on top, then the wash name, a short description and the price.",
+        note: "Could use clear graphics to show the different services in the wash. A small description helps people learn the wash quickly.",
+      },
+      {
+        title: "Menu 2",
+        image: menu2,
+        alt: "Wireframe, Menu 2: a compact list. Each row has a small graphic, the wash name, a short description, the price and an arrow.",
+        note: "Menu 1 and 2 need another page or unfold space to show the content of one wash. Words are needed to understand it.",
+      },
+      {
+        title: "Menu 3",
+        image: menu3,
+        alt: "Wireframe, Menu 3: one large card per wash, with a car graphic, the name, price and every step of the wash. The next card peeks in from the side.",
+        note: "Swipe between washes, with the next card peeking in. Each car graphic can move in its own way. The menu opens on the wash from last time, since most people have a favourite.",
+      },
+    ]}
+  />
+  <figcaption>
+    Three menu layouts. The third, swipeable cards, became the final design.
+  </figcaption>
+</figure>
+
+<figure>
+  <FlowPreview
+    image={userFlow}
+    href="/design/bp-car-wash/bp-04-user-flow.png"
+    alt="Car wash user flow in three parts. Before purchase: drivers away from a station learn about car wash and find one; at a station they buy a wash, see a washing caution on their first wash, then choose and confirm. Purchase: add a payment card if needed, then set or enter a passcode. After purchase: the car wash code, optional how-to-use steps, then use the code at the bay. Receipts and rewards lead back to the code, and 5 stamps give a free wash."
+  />
+  <figcaption>
+    Before purchase: drivers away from a station learn how it works. Purchase:
+    no card or passcode, set one up in place. After purchase: rewards and
+    receipts lead back to the same code.
+  </figcaption>
+</figure>
+
+### Pictures, not paragraphs
+
+I drew an illustration for each wash level. The car gains water, foam and colour as the level goes up, so the difference shows at a glance. Each get-ready step got an icon too, like folding in mirrors, lowering the aerial and putting on the handbrake.
+
+<figure>
+  <Image
+    src={illustrations}
+    alt="Five car illustrations, one per wash level. The plain car gains a hose, then water, bubbles and sparkles, then colourful foam. Beside them, get-ready icons: open door, lower aerial, fold mirror, keypad, green and red lights, handbrake, drive forward."
+    sizes="(max-width: 700px) 100vw, 650px"
+  />
+  <figcaption>Five wash levels, and the get-ready icons.</figcaption>
+</figure>
+
+### One code, easy to type
+
+Since the keypad couldn’t change, the code screen does one job: a large 6-digit code, with the station and expiry date below it. A copy is saved in Receipts, so drivers can find it again.
+
+<figure>
+  <Image
+    src={codeTips}
+    alt="Two screens. All paid, thanks: The Works voucher code 132414 in large digits, valid at BP Connect Russley Road, expires 8 December 2019, with a link What do I do now? Helpful tips, 1 of 3: Get Ready, with icons for folding mirrors, closing windows and lowering the aerial."
+    sizes="(max-width: 700px) 100vw, 650px"
+  />
+  <figcaption>
+    One large code, with the station and expiry date. Also saved in Receipts.
+    “What do I do now?” opens the get-ready tips.
+  </figcaption>
+</figure>
+
+## Result
+
+The car wash shipped in BPMe, and the client was happy with the launch. Later versions kept building on ideas from the site study.
+
+## More screens
+
+<figure>
+  <Image
+    src={awaySite}
+    alt="Two screens. Home away from a station: tiles for order coffee, learn about car wash and find a bp. Learn about car wash opens Buying a Car Wash in BPMe: three steps with icons, and a Find a bp car wash button."
+    sizes="(max-width: 700px) 100vw, 650px"
+  />
+  <figcaption>
+    Away from a station, the home screen offers to explain the car wash and find
+    a station.
+  </figcaption>
+</figure>
+
+<figure>
+  <Image
+    src={atSite}
+    alt="Two screens. Home at BP Connect Johnsonville: Tap to Pay in Car, buy a car wash and order coffee. A receipt from BP 2GO Newlands shows the car wash code 132414, valid for 30 days, and the wash type, The Works, $25.00."
+    sizes="(max-width: 700px) 100vw, 650px"
+  />
+  <figcaption>
+    At a station, buy a car wash sits next to paying for fuel. The receipt keeps
+    the code and when it expires.
+  </figcaption>
+</figure>

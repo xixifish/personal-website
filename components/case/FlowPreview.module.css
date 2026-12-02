@@ -1,0 +1,56 @@
+/* Values read from a 2x screenshot of the design (halved). */
+
+/* Green card, same as the wireframe strip */
+.card {
+  /* 30px at the 650px desktop width, and shrinks with the card on phones,
+     like the green frames baked into the exported images.
+     % padding is measured from the width, even on top and bottom. */
+  padding: calc(30 / 650 * 100%);
+  background-color: #cfe9c2;
+  border-radius: 4px;
+}
+
+/* White sheet: shows the top of the flow, cuts off the rest.
+   aspect-ratio (590 x 600 in the design) keeps the same crop on phones. */
+.sheet {
+  position: relative;
+  aspect-ratio: 590 / 600;
+  overflow: hidden;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+  /* 100cqw = the sheet's width (590px on desktop), so the button can shrink with it */
+  container-type: inline-size;
+}
+
+/* Grey rounded square in the top-right corner.
+   Desktop sizes / 590, so it shrinks with the sheet on phones.
+   Never under 32px, so it's still easy to tap. */
+.expand {
+  --size: max(32px, calc(50 / 590 * 100cqw)); /* 50px on desktop */
+  position: absolute;
+  top: calc(12 / 590 * 100cqw);
+  right: calc(12 / 590 * 100cqw);
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: calc(var(--size) * 12 / 50); /* 12px on desktop */
+  background-color: rgb(0 0 0 / 0.58); /* check against Figma */
+  color: white;
+}
+
+/* Icon stays 30/50 of the button */
+.expand svg {
+  width: 60%;
+  height: 60%;
+}
+
+.expand:hover {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.expand:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}

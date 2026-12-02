@@ -1,0 +1,26 @@
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+/* Phones: bigger photos in a row you swipe, the next one peeking in */
+@media (max-width: 700px) {
+  .row {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 40%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* each swipe stops on a photo */
+    scrollbar-width: none;
+    /* Reach the screen edges, like the phone menu, but keep the
+       first photo in line with the text */
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+  }
+
+  .row > * {
+    scroll-snap-align: start;
+  }
+}

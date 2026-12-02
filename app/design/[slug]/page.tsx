@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./page.module.css";
-import { CaseMenu } from "@/components/CaseMenu";
+import { CaseMenu } from "@/components/case/CaseMenu";
 
 // Build one page per written case. Any other slug gives a 404.
 export function generateStaticParams() {
